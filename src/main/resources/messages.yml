@@ -1,0 +1,665 @@
+prefix: "<gradient:#55ffff:#5555ff><bold>pClans</bold></gradient> <dark_gray>» <gray>"
+
+help:
+  - "<gradient:#55ffff:#5555ff><bold>pClans</bold></gradient> <gray>- comandos"
+  - "<yellow>/clan <gray>- abre o menu"
+  - "<yellow>/clan criar [tag] [nome] <gray>- cria um clan"
+  - "<yellow>/clan convidar <jogador> <gray>- convida um jogador"
+  - "<yellow>/clan aceitar|recusar <gray>- aceita ou recusa um convite"
+  - "<yellow>/clan sair <gray>- sai do clan"
+  - "<yellow>/clan expulsar|promover|rebaixar|transferir <jogador>"
+  - "<yellow>/clan tag <tag> <gray>- muda a tag"
+  - "<yellow>/clan estilo <gray>- muda cores e estilo"
+  - "<yellow>/clan banco [saldo|depositar|sacar] [valor]"
+  - "<yellow>/clan home [nome] <gray>- teleporta para uma home"
+  - "<yellow>/clan sethome|delhome <nome>"
+  - "<yellow>/clan bau [número|comprar] <gray>- baú do clan"
+  - "<yellow>/clan alianca <convidar|aceitar|recusar|remover|lista> [clan]"
+  - "<yellow>/clan fogoamigo [membros|aliados] <gray>- liga/desliga o fogo amigo"
+  - "<yellow>/clan guerra [clan] [tamanho] <gray>- desafia um clan"
+  - "<yellow>/clan chat [mensagem] <gray>- chat privado do clan (sem mensagem liga/desliga)"
+  - "<yellow>/clan membros|ranking|ligas|permissoes|info"
+  - "<yellow>/clan deletar confirmar <gray>- apaga o clan"
+  - "<yellow>/clan admin <gray>- painel de administração (pclans.admin)"
+
+chat:
+  format: "<dark_gray>[<aqua>Clan<dark_gray>] {role} <white>{player}<dark_gray>: <gray>{message}"
+  enabled: "{prefix}<green>Chat do clan ativado. Tudo o que escreveres só o teu clan vê."
+  disabled: "{prefix}<yellow>Chat do clan desativado. Voltaste ao chat normal."
+
+err:
+  no-clan: "{prefix}<red>Não pertences a nenhum clan."
+  has-clan: "{prefix}<red>Já pertences a um clan."
+  no-perm: "{prefix}<red>O teu cargo não tem permissão para fazer isso."
+  leader-only: "{prefix}<red>Apenas o Líder do clan pode fazer isso."
+  players-only: "{prefix}<red>Apenas jogadores podem usar este comando."
+  player-offline: "{prefix}<red>O jogador <white>{player} <red>não está online."
+  clan-not-found: "{prefix}<red>Clan <white>{clan} <red>não encontrado."
+  tag-length: "{prefix}<red>A tag deve ter entre <white>{min} <red>e <white>{max} <red>caracteres."
+  tag-chars: "{prefix}<red>A tag só pode conter letras e números."
+  name-length: "{prefix}<red>O nome deve ter entre <white>{min} <red>e <white>{max} <red>caracteres."
+  name-chars: "{prefix}<red>O nome só pode conter letras, números e _."
+  blocked-word: "{prefix}<red>Esse texto contém uma palavra proibida."
+  tag-taken: "{prefix}<red>Já existe um clan com essa tag."
+  name-taken: "{prefix}<red>Já existe um clan com esse nome."
+  no-economy: "{prefix}<red>O sistema de economia (Vault) não está disponível."
+  no-money: "{prefix}<red>Não tens <white>{amount} <red>disponíveis."
+  invalid-amount: "{prefix}<red>Valor inválido."
+  invalid-hex: "{prefix}<red>Cor inválida. Usa o formato <white>#RRGGBB<red>."
+  self: "{prefix}<red>Não podes fazer isso contigo mesmo."
+  target-has-clan: "{prefix}<white>{player} <red>já pertence a um clan."
+  clan-full: "{prefix}<red>O clan atingiu o limite de membros."
+  not-member: "{prefix}<red>Esse jogador não pertence ao teu clan."
+  higher-rank: "{prefix}<red>Não podes fazer isso a alguém com cargo igual ou superior ao teu."
+  cannot-promote: "{prefix}<red>Não podes promover mais este membro."
+  cannot-demote: "{prefix}<red>Este membro já está no cargo mais baixo."
+
+usage:
+  invite: "{prefix}<red>Uso: <white>/clan convidar <jogador>"
+  kick: "{prefix}<red>Uso: <white>/clan expulsar <jogador>"
+  promote: "{prefix}<red>Uso: <white>/clan promover <jogador>"
+  demote: "{prefix}<red>Uso: <white>/clan rebaixar <jogador>"
+  transfer: "{prefix}<red>Uso: <white>/clan transferir <jogador>"
+  tag: "{prefix}<red>Uso: <white>/clan tag <nova tag>"
+  sethome: "{prefix}<red>Uso: <white>/clan sethome <nome>"
+  delhome: "{prefix}<red>Uso: <white>/clan delhome <nome>"
+  bank: "{prefix}<red>Uso: <white>/clan banco <saldo|depositar|sacar> [valor]"
+  war: "{prefix}<red>Uso: <white>/clan guerra <clan> <tamanho>"
+  ally: "{prefix}<red>Uso: <white>/clan alianca <convidar|aceitar|recusar|remover|lista> [clan]"
+  friendly: "{prefix}<red>Uso: <white>/clan fogoamigo <membros|aliados>"
+  chest: "{prefix}<red>Uso: <white>/clan bau [número|comprar]"
+
+prompt:
+  tag: "{prefix}<yellow>Escreve no chat a <white>TAG <yellow>do teu clan."
+  name: "{prefix}<yellow>Escreve no chat o <white>NOME <yellow>do teu clan."
+  hex: "{prefix}<yellow>Escreve no chat a cor em hexadecimal, por exemplo <white>#ff8800<yellow>."
+  amount: "{prefix}<yellow>Escreve no chat o valor (aceita k, m, b)."
+  admin-tag: "{prefix}<yellow>Escreve no chat a nova TAG do clan que estás a gerir."
+  cancel-hint: "{prefix}<gray>Escreve <white>cancelar <gray>para cancelar."
+  cancelled: "{prefix}<gray>Ação cancelada."
+
+admin:
+  reloaded: "{prefix}<green>Configuração e mensagens recarregadas."
+  no-perm: "{prefix}<red>Não tens permissão para usar o painel de administração."
+
+clan:
+  created: "{prefix}<green>Criaste o clan {clan} <green>com a tag {tag}<green>!"
+  created-title: "<gradient:#ffaa00:#ffff55><bold>CLAN CRIADO!</bold></gradient>"
+  created-subtitle: "{clan} <dark_gray>[{tag}<dark_gray>]"
+  created-broadcast: "{prefix}<yellow>{player} <gray>criou o clan {clan} <dark_gray>[{tag}<dark_gray>]<gray>!"
+  invite-sent: "{prefix}<green>Convite enviado a <white>{player}<green>."
+  invite-received: "{prefix}<yellow>{inviter} <gray>convidou-te para o clan {clan} <dark_gray>[{tag}<dark_gray>]<gray>. <click:run_command:'/clan aceitar'><hover:show_text:'<green>Clica para aceitar'><green><bold>[ACEITAR]</bold></hover></click> <click:run_command:'/clan recusar'><hover:show_text:'<red>Clica para recusar'><red><bold>[RECUSAR]</bold></hover></click> <gray>(expira em {seconds}s)"
+  invite-declined: "{prefix}<yellow>{player} <red>recusou o convite para o clan."
+  invite-declined-self: "{prefix}<gray>Recusaste o convite."
+  no-invite: "{prefix}<red>Não tens nenhum convite válido."
+  joined: "{prefix}<green>Entraste no clan {clan}<green>!"
+  member-joined: "{prefix}<green>{player} entrou no clan."
+  left: "{prefix}<yellow>Saíste do clan {clan}<yellow>."
+  member-left: "{prefix}<yellow>{player} saiu do clan."
+  leader-cannot-leave: "{prefix}<red>O Líder não pode sair. Usa <white>/clan transferir <red>ou <white>/clan deletar confirmar<red>."
+  member-kicked: "{prefix}<red>{player} foi expulso por {actor}."
+  you-kicked: "{prefix}<red>Foste expulso do clan {clan} <red>por {actor}."
+  promoted: "{prefix}<green>{player} foi promovido a {role} <green>por {actor}."
+  demoted: "{prefix}<yellow>{player} foi rebaixado a {role} <yellow>por {actor}."
+  tag-changed: "{prefix}<green>{player} mudou a tag do clan para {tag}<green>."
+  style-changed: "{prefix}<green>Estilo do clan atualizado: {clan} <green>[{tag}<green>]."
+  disbanded: "{prefix}<red>O clan {clan} <red>foi apagado."
+  disband-confirm: "{prefix}<red>Escreve <white>/clan deletar confirmar <red>para apagar o clan permanentemente."
+  transferred: "{prefix}<yellow>{player} é o novo Líder do clan."
+  info:
+    - "<dark_gray><strikethrough>                    "
+    - "<gray>Clan: {clan} <dark_gray>[{tag}<dark_gray>]"
+    - "<gray>Líder: <white>{leader}"
+    - "<gray>Liga: {league} <dark_gray>(<white>{points} <gray>pontos<dark_gray>)"
+    - "<gray>KDR: <white>{kdr} <dark_gray>(<green>{kills}<gray>/<red>{deaths}<dark_gray>)"
+    - "<gray>Guerras: <green>{wins}V <gray>/ <red>{losses}D"
+    - "<gray>Membros: <white>{members}<gray>/<white>{max}"
+    - "<gray>Banco: <gold>{bank}"
+    - "<gray>Aliados: <white>{allies}"
+    - "<gray>Posição no ranking: <white>#{rank}"
+    - "<dark_gray><strikethrough>                    "
+
+bank:
+  deposited: "{prefix}<green>Depositaste <white>{amount}<green>. Saldo do clan: <gold>{balance}<green>."
+  withdrawn: "{prefix}<yellow>Levantaste <white>{amount}<yellow>. Saldo do clan: <gold>{balance}<yellow>."
+  insufficient: "{prefix}<red>O banco do clan só tem <gold>{balance}<red>."
+  balance: "{prefix}<gray>Saldo do clan: <gold>{balance}"
+
+home:
+  set: "{prefix}<green>Home <white>{name} <green>definida."
+  deleted: "{prefix}<yellow>Home <white>{name} <yellow>apagada."
+  not-found: "{prefix}<red>A home <white>{name} <red>não existe."
+  max: "{prefix}<red>O clan já tem o máximo de <white>{max} <red>homes."
+  invalid-name: "{prefix}<red>Nome inválido. Usa até 16 letras, números ou _."
+  not-here: "{prefix}<red>Não podes definir uma home neste mundo."
+  in-war: "{prefix}<red>Não podes usar homes durante uma guerra."
+  teleporting: "{prefix}<yellow>A teleportar para <white>{name} <yellow>em {seconds}s. Não te mexas!"
+  teleported: "{prefix}<green>Teleportado para <white>{name}<green>."
+  cancelled: "{prefix}<red>Teleporte cancelado porque te mexeste."
+
+points:
+  gained: "{prefix}<green>+{points} pontos <gray>por matares <white>{player}<gray>."
+  lost: "{prefix}<red>-{points} pontos <gray>por teres sido morto por <white>{player}<gray>."
+  limit-reached: "{prefix}<red>Já mataste <white>{player} <red>o máximo de vezes hoje. Não ganhas pontos até amanhã."
+
+ally:
+  err-self: "{prefix}<red>Não podes fazer uma aliança com o teu próprio clan."
+  err-already: "{prefix}<red>Já tens uma aliança com {clan}<red>."
+  err-max-self: "{prefix}<red>O teu clan já tem o máximo de <white>{max} <red>alianças."
+  err-max-target: "{prefix}<red>Esse clan já tem o máximo de <white>{max} <red>alianças."
+  err-pending: "{prefix}<red>Já enviaste um pedido de aliança a {clan}<red>."
+  err-no-request: "{prefix}<red>Não existe nenhum pedido de aliança válido desse clan."
+  err-not-allied: "{prefix}<red>Não tens uma aliança com esse clan."
+  sent: "{prefix}<green>Pedido de aliança enviado ao clan {clan}<green>."
+  received: "{prefix}<yellow>O clan {clan} <gray>quer fazer uma aliança convosco. <click:run_command:'/clan alianca aceitar {tag_plain}'><hover:show_text:'<green>Aceitar aliança'><green><bold>[ACEITAR]</bold></hover></click> <click:run_command:'/clan alianca recusar {tag_plain}'><hover:show_text:'<red>Recusar aliança'><red><bold>[RECUSAR]</bold></hover></click> <gray>(expira em {seconds}s)"
+  formed: "{prefix}<green>Aliança formada com o clan {clan}<green>!"
+  declined: "{prefix}<red>O clan {clan} <red>recusou o pedido de aliança."
+  declined-self: "{prefix}<gray>Recusaste o pedido de aliança do clan {clan}<gray>."
+  broken: "{prefix}<red>A aliança com o clan {clan} <red>terminou."
+
+friendly:
+  members-blocked: "<red>O fogo amigo entre membros do clan está desativado."
+  allies-blocked: "<red>O fogo amigo entre aliados está desativado."
+  members-toggled: "{prefix}<yellow>{player} <gray>alterou o fogo amigo entre membros: {state}<gray>."
+  allies-toggled: "{prefix}<yellow>{player} <gray>alterou o fogo amigo entre aliados: {state}<gray>."
+
+chest:
+  title: "<dark_gray>Baú do clan #{number}"
+  err-disabled: "{prefix}<red>O baú do clan está desativado."
+  err-locked: "{prefix}<red>O teu clan ainda não tem o baú <white>#{number}<red>."
+  err-max: "{prefix}<red>O clan já tem o máximo de <white>{max} <red>baús."
+  err-bank: "{prefix}<red>O banco do clan precisa de <gold>{price} <red>(tem <gold>{balance}<red>)."
+  bought: "{prefix}<green>{player} comprou o baú <white>#{number} <green>por <gold>{price}<green>!"
+
+league:
+  up: "{prefix}<gold>O clan subiu para a liga {league_name}<gold>!"
+
+war:
+  err-size: "{prefix}<red>O tamanho da guerra deve ser entre <white>{min} <red>e <white>{max}<red>."
+  err-self: "{prefix}<red>Não podes declarar guerra ao teu próprio clan."
+  err-ally: "{prefix}<red>Não podes declarar guerra a um clan aliado."
+  err-location: "{prefix}<red>Guerra cancelada: não foi possível encontrar um local seguro no mundo. Tenta de novo."
+  err-world: "{prefix}<red>O mundo de guerra não está configurado ou carregado."
+  err-busy: "{prefix}<red>Um dos clans já está numa guerra."
+  err-rematch: "{prefix}<red>Estes dois clans lutaram há pouco. Espera <white>{time} <red>para um novo desafio."
+  returning: "{prefix}<green>Guerra terminada! Apanhem os itens. Voltam ao local original em <white>{seconds}s<green>."
+  returning-bossbar: "<green>A regressar em <white>{seconds}s"
+  declined: "{prefix}<red>O clan {clan} <red>recusou o desafio de guerra."
+  declined-self: "{prefix}<gray>Recusaste o desafio do clan {clan}<gray>."
+  err-busy-self: "{prefix}<red>O clan está numa guerra neste momento."
+  err-members: "{prefix}<red>Ambos os clans precisam de pelo menos <white>{size} <red>membros."
+  err-no-request: "{prefix}<red>Não existe nenhum desafio válido desse clan."
+  err-not-selecting: "{prefix}<red>O teu clan não está a selecionar jogadores para nenhuma guerra."
+  err-locked: "{prefix}<red>A tua equipa já foi confirmada."
+  err-offline-member: "{prefix}<red>Esse jogador não está online."
+  err-full: "{prefix}<red>Já escolheste <white>{size} <red>jogadores."
+  err-need: "{prefix}<red>Precisas de escolher exatamente <white>{size} <red>jogadores ({count}/{size})."
+  err-offline: "{prefix}<red>Guerra cancelada: um jogador selecionado ficou offline."
+  request-sent: "{prefix}<green>Desafio de <white>{size}x{size} <green>enviado ao clan {clan}<green>."
+  request-received: "{prefix}<yellow>O clan {clan} <gray>desafiou-vos para uma guerra de <yellow>{size}x{size}<gray>. <click:run_command:'/clan guerra aceitar {tag_plain}'><hover:show_text:'<green>Aceitar guerra'><green><bold>[ACEITAR]</bold></hover></click> <click:run_command:'/clan guerra recusar {tag_plain}'><hover:show_text:'<red>Recusar guerra'><red><bold>[RECUSAR]</bold></hover></click> <gray>(expira em {seconds}s)"
+  selection-start: "{prefix}<green>Guerra contra {clan} <green>({size}x{size}) aceite! O Líder tem {seconds}s para escolher os jogadores. <click:run_command:'/clan guerra selecionar'><hover:show_text:'<yellow>Escolher jogadores'><yellow><bold>[SELECIONAR]</bold></hover></click>"
+  selection-timeout: "{prefix}<red>Guerra cancelada: não foram escolhidos jogadores suficientes a tempo."
+  confirmed: "{prefix}<green>A equipa foi confirmada. A aguardar o outro clan."
+  cancelled-error: "{prefix}<red>Guerra cancelada por um erro interno. Todos foram devolvidos."
+  cancelled-shutdown: "{prefix}<red>Guerra cancelada porque o servidor está a reiniciar."
+  started: "{prefix}<red><bold>GUERRA! <reset>{tag} <gray>vs {enemy} <gray>({size}x{size}). Preparem-se!"
+  countdown-title: "<red><bold>{seconds}"
+  countdown-subtitle: "<gray>Preparem-se!"
+  fight-title: "<red><bold>LUTA!"
+  fight-subtitle: "<gray>Boa sorte!"
+  bossbar: "<red><bold>⚔ <reset>{a} <white>{alive_a} <gray>vs <white>{alive_b} {b} <dark_gray>| <yellow>{time}"
+  bossbar-countdown: "<yellow>A guerra começa em <white>{seconds}s"
+  warn-bossbar: "<red><bold>⚠ Voltem à área da guerra! <white>{seconds}s"
+  kill: "{prefix}{killer_tag} <white>{killer} <gray>eliminou {victim_tag} <white>{victim}<gray>."
+  died: "{prefix}{tag} <white>{player} <gray>foi eliminado."
+  left: "{prefix}{tag} <white>{player} <gray>saiu da guerra e foi eliminado."
+  out-of-area: "{prefix}{tag} <white>{player} <gray>saiu da área e foi eliminado."
+  end-win: "{prefix}<green><bold>VITÓRIA! <reset><gray>O clan ganhou <yellow>+{points} pontos<gray>, <gold>{money} <gray>para cada vencedor e <gold>{bank} <gray>para o banco."
+  end-lose: "{prefix}<red><bold>DERROTA! <reset><gray>Variação de pontos: <red>{lose_points}<gray>."
+  end-draw: "{prefix}<yellow><bold>EMPATE! <reset><gray>Cada clan ganhou <yellow>+{draw_points} pontos<gray>."
+  blocked-command: "{prefix}<red>Não podes usar comandos durante a guerra."
+
+perm:
+  INVITE: "Convidar jogadores"
+  KICK: "Expulsar membros"
+  PROMOTE: "Promover membros"
+  DEMOTE: "Rebaixar membros"
+  BANK_DEPOSIT: "Depositar no banco"
+  BANK_WITHDRAW: "Levantar do banco"
+  HOME_SET: "Definir homes"
+  HOME_DELETE: "Apagar homes"
+  HOME_TELEPORT: "Usar homes"
+  WAR: "Enviar e aceitar guerras"
+  TAG_CHANGE: "Mudar a tag"
+  ALLIANCE: "Gerir alianças"
+  CHEST: "Abrir o baú do clan"
+  CHEST_BUY: "Comprar mais baús"
+  FRIENDLY_FIRE: "Gerir fogo amigo"
+
+menu:
+  common:
+    enabled: "<green>Ativado"
+    disabled: "<red>Desativado"
+    online: "<green>Online"
+    offline: "<gray>Offline"
+    back:
+      name: "<red>Voltar"
+      lore: []
+    previous:
+      name: "<yellow>Página anterior <gray>({page}/{pages})"
+      lore: []
+    next:
+      name: "<yellow>Próxima página <gray>({page}/{pages})"
+      lore: []
+  admin:
+    title: "<dark_gray><bold>ADMIN</bold> » Todos os clans"
+    role: "<red><bold>ADMIN"
+    entry:
+      name: "<yellow>#{position} {clan} <dark_gray>[{tag}<dark_gray>]"
+      lore:
+        - "<gray>Líder: <white>{leader}"
+        - "<gray>Membros: <white>{members}"
+        - "<gray>Pontos: <white>{points}"
+        - "<gray>Liga: {league}"
+        - ""
+        - "<green>Clica para gerir este clan como Líder."
+    info:
+      name: "<gold>Modo administrador"
+      lore:
+        - "<gray>Clica num clan para abrir o menu dele"
+        - "<gray>com todas as permissões de Líder."
+        - "<gray>Podes apagar, trocar tag, estilo,"
+        - "<gray>permissões, membros, banco e guerras."
+        - "<gray>Usa /clan admin para voltar aqui."
+    back:
+      name: "<red><bold>Voltar ao painel admin"
+      lore:
+        - "<gray>Sai do modo de administração deste clan."
+    tag:
+      name: "<gold><bold>Trocar tag do clan"
+      lore:
+        - "<gray>Escreve a nova tag no chat."
+        - "<gray>Sem custo para administradores."
+    help:
+      name: "<aqua>Modo administrador ativo"
+      lore:
+        - "<gray>Estás a gerir este clan como Líder."
+        - "<gray>Clica na seta vermelha para voltar."
+  main:
+    title: "<dark_gray>Clan » {tag}"
+    info:
+      name: "{clan} <dark_gray>[{tag}<dark_gray>]"
+      lore:
+        - "<gray>O teu cargo: {role}"
+        - "<gray>Liga: {league} <dark_gray>(<white>{points} <gray>pontos<dark_gray>)"
+        - "<gray>Próxima liga: {next_league} <dark_gray>(faltam <white>{needed}<dark_gray>)"
+        - "<gray>KDR: <white>{kdr} <dark_gray>(<green>{kills}<gray>/<red>{deaths}<dark_gray>)"
+        - "<gray>Guerras: <green>{wins}V <gray>/ <red>{losses}D"
+        - "<gray>Membros: <white>{members}<gray>/<white>{max}"
+        - "<gray>Banco: <gold>{bank}"
+        - "<gray>Ranking: <white>#{rank}"
+    members:
+      name: "<green>Membros"
+      lore:
+        - "<gray>Vê, promove, rebaixa e expulsa membros."
+    bank:
+      name: "<gold>Banco do clan"
+      lore:
+        - "<gray>Saldo: <gold>{bank}"
+        - "<gray>Deposita e levanta dinheiro."
+    homes:
+      name: "<aqua>Homes do clan"
+      lore:
+        - "<gray>Teleporta para as homes do clan."
+    war:
+      name: "<red>Guerra"
+      lore:
+        - "<gray>Desafia outro clan para uma guerra."
+        - "<gray>Desafios recebidos: <white>{requests}"
+    leagues:
+      name: "<light_purple>Ligas"
+      lore:
+        - "<gray>Liga atual: {league}"
+        - "<gray>Faltam <white>{needed} <gray>pontos para {next_league}"
+    ranking:
+      name: "<yellow>Ranking de clans"
+      lore:
+        - "<gray>Posição atual: <white>#{rank}"
+    permissions:
+      name: "<gold>Permissões dos cargos"
+      lore:
+        - "<gray>Define o que cada cargo pode fazer."
+    chest:
+      name: "<gold>Baú do clan"
+      lore:
+        - "<gray>Baús: <white>{owned}<gray>/<white>{max_chests}"
+        - "<gray>Guarda itens com o teu clan."
+    alliances:
+      name: "<aqua>Alianças"
+      lore:
+        - "<gray>Aliados: <white>{allies}<gray>/<white>{max_allies}"
+        - "<gray>Pedidos recebidos: <white>{ally_requests}"
+    friendly:
+      name: "<red>Fogo amigo"
+      lore:
+        - "<gray>Ativa ou desativa o dano entre"
+        - "<gray>membros e entre aliados."
+    style:
+      name: "<gold>Cores do clan"
+      lore:
+        - "<gray>Muda o gradiente, negrito e itálico."
+    style-locked:
+      name: "<dark_gray>Cores do clan"
+      lore:
+        - "<red>Apenas o Líder pode editar."
+    permissions-locked:
+      name: "<dark_gray>Permissões dos cargos"
+      lore:
+        - "<red>Apenas o Líder pode editar."
+    disband:
+      name: "<red><bold>Apagar clan"
+      lore:
+        - "<gray>Shift + clique para apagar o clan"
+        - "<gray>permanentemente."
+    leave:
+      name: "<red>Sair do clan"
+      lore:
+        - "<gray>Clica para sair de {clan}<gray>."
+  noclan:
+    title: "<dark_gray>Clans » Lista"
+    create:
+      name: "<green><bold>Criar clan"
+      lore:
+        - "<gray>Clica para criar o teu próprio clan."
+  ranking:
+    title: "<dark_gray>Ranking de clans"
+  chooser:
+    title: "<dark_gray>Escolhe o clan inimigo"
+  clanlist:
+    entry:
+      name: "<yellow>#{position} {clan} <dark_gray>[{tag}<dark_gray>]"
+      lore:
+        - "<gray>KDR: <white>{kdr} <dark_gray>(<green>{kills}<gray>/<red>{deaths}<dark_gray>)"
+        - "<gray>Pontos: <white>{points}"
+        - "<gray>Liga: {league}"
+        - "<gray>Membros: <white>{members}"
+    entry-select:
+      name: "<yellow>#{position} {clan} <dark_gray>[{tag}<dark_gray>]"
+      lore:
+        - "<gray>KDR: <white>{kdr} <dark_gray>(<green>{kills}<gray>/<red>{deaths}<dark_gray>)"
+        - "<gray>Pontos: <white>{points}"
+        - "<gray>Liga: {league}"
+        - "<gray>Membros: <white>{members}"
+        - ""
+        - "<green>Clica para desafiar."
+  members:
+    title: "<dark_gray>Membros do clan"
+    entry:
+      name: "<white>{player}"
+      lore:
+        - "<gray>Cargo: {role}"
+        - "<gray>Estado: {status}"
+        - ""
+        - "<green>Clique esquerdo: promover"
+        - "<yellow>Clique direito: rebaixar"
+        - "<red>Shift + clique: expulsar"
+  perms:
+    title: "<dark_gray>Permissões » Cargos"
+    role-title: "<dark_gray>Permissões » {role}"
+    role:
+      name: "{role}"
+      lore:
+        - "<gray>Clica para editar as permissões"
+        - "<gray>deste cargo."
+    perm:
+      name: "<white>{perm}"
+      lore:
+        - "<gray>Estado: {state}"
+        - "<yellow>Clica para alternar."
+  leagues:
+    title: "<dark_gray>Ligas de clans"
+    info:
+      name: "<yellow>O teu progresso"
+      lore:
+        - "<gray>Liga atual: {league}"
+        - "<gray>Pontos: <white>{points}"
+        - "<gray>Próxima liga: {next_league} <dark_gray>(faltam <white>{needed}<dark_gray>)"
+    entry:
+      name: "{league_name}"
+      lore:
+        - "<gray>A partir de <white>{min} <gray>pontos"
+        - "{state}"
+    state-current: "<green>Liga atual"
+    state-unlocked: "<yellow>Já alcançada"
+    state-locked: "<red>Bloqueada"
+  bank:
+    title: "<dark_gray>Banco do clan"
+    info:
+      name: "<gold>Saldo do clan: {bank}"
+      lore:
+        - "<gray>O teu dinheiro: <white>{wallet}"
+    deposit:
+      name: "<green>Depositar {amount}"
+      lore: []
+    withdraw:
+      name: "<red>Levantar {amount}"
+      lore: []
+    deposit-all:
+      name: "<green>Depositar tudo"
+      lore: []
+    withdraw-all:
+      name: "<red>Levantar tudo"
+      lore: []
+    deposit-custom:
+      name: "<green>Depositar outro valor"
+      lore:
+        - "<gray>Escreve o valor no chat."
+    withdraw-custom:
+      name: "<red>Levantar outro valor"
+      lore:
+        - "<gray>Escreve o valor no chat."
+  homes:
+    title: "<dark_gray>Homes do clan"
+    entry:
+      name: "<aqua>{name}"
+      lore:
+        - "<gray>Mundo: <white>{world}"
+        - "<gray>Local: <white>{x}, {y}, {z}"
+        - ""
+        - "<green>Clique esquerdo: teleportar"
+        - "<red>Clique direito: apagar"
+    empty:
+      name: "<gray>Slot vazio"
+      lore:
+        - "<yellow>Clica para definir uma home aqui."
+  style:
+    title: "<dark_gray>Estilo do clan"
+    preview:
+      name: "{tag} {name}"
+      lore:
+        - "<gray>Pré-visualização do estilo."
+    slot:
+      name: "{name} <dark_gray>(corante {index})"
+      lore:
+        - "<gray>Cor: <color:{hex}>{hex}"
+        - "<yellow>Clique esquerdo: editar este corante"
+        - "<red>Clique direito: remover (corantes 2 e 3)"
+    slot-empty:
+      name: "<gray>Corante {index} vazio"
+      lore:
+        - "<yellow>Clica e escolhe uma cor para adicionar."
+    slot-locked:
+      name: "<dark_gray>Corante {index} bloqueado"
+      lore:
+        - "<gray>Preenche o corante anterior primeiro."
+    pointer:
+      name: "<yellow>A editar o corante {index}"
+      lore:
+        - "<gray>Escolhe uma cor abaixo para aplicar."
+    color:
+      name: "{name}"
+      lore:
+        - "<gray>Hex: <color:{hex}>{hex}"
+        - "<yellow>Clica para aplicar ao corante selecionado."
+    glass:
+      name: "<aqua>Vidro do menu: <white>{glass}"
+      lore:
+        - "<gray>Muda o fundo dos menus do clan."
+        - "<gray>Opção {index}/{total}"
+        - "<yellow>Clique esquerdo: próximo"
+        - "<yellow>Clique direito: anterior"
+    custom:
+      name: "<yellow>Cor personalizada"
+      lore:
+        - "<gray>Escreve um hexadecimal no chat"
+        - "<gray>para o corante {index}."
+    bold:
+      name: "<white><bold>Negrito"
+      lore:
+        - "<gray>Estado: {state}"
+    italic:
+      name: "<white><italic>Itálico"
+      lore:
+        - "<gray>Estado: {state}"
+    underlined:
+      name: "<white><underlined>Sublinhado"
+      lore:
+        - "<gray>Estado: {state}"
+    cancel:
+      name: "<red><bold>Cancelar"
+      lore: []
+    confirm:
+      name: "<green><bold>Confirmar"
+      lore:
+        - "<gray>Guarda este estilo."
+  war:
+    title: "<dark_gray>Guerra de clans"
+    info:
+      name: "<red>Guerra"
+      lore:
+        - "<gray>Escolhe o tamanho da guerra e depois"
+        - "<gray>o clan que queres desafiar."
+        - "<gray>O outro clan só pode aceitar."
+    info-active:
+      name: "<red>Guerra em preparação"
+      lore:
+        - "<gray>O teu clan já está numa guerra."
+    size:
+      name: "<gold>{size}x{size}"
+      lore:
+        - "<yellow>Clica para escolher o clan inimigo."
+    request:
+      name: "<yellow>Desafio de {clan}"
+      lore:
+        - "<gray>Tamanho: <white>{size}x{size}"
+        - "<gray>Expira em: <white>{seconds}s"
+        - ""
+        - "<green>Clique esquerdo: aceitar."
+        - "<red>Clique direito: recusar."
+    select:
+      name: "<green>Selecionar jogadores"
+      lore:
+        - "<gray>Escolhe quem vai lutar."
+  warselect:
+    title: "<dark_gray>Escolhe {size} jogadores"
+    entry:
+      name: "<white>{player}"
+      lore:
+        - "<gray>Estado: {state}"
+        - "<yellow>Clica para alternar."
+    selected: "<green>Selecionado"
+    not-selected: "<red>Não selecionado"
+    confirm:
+      name: "<green><bold>Confirmar equipa"
+      lore:
+        - "<gray>Selecionados: <white>{count}<gray>/<white>{size}"
+        - "<gray>Depois de confirmar não podes alterar."
+  alliances:
+    title: "<dark_gray>Alianças do clan"
+    entry:
+      name: "{clan} <dark_gray>[{tag}<dark_gray>]"
+      lore:
+        - "<gray>KDR: <white>{kdr} <dark_gray>(<green>{kills}<gray>/<red>{deaths}<dark_gray>)"
+        - "<gray>Pontos: <white>{points}"
+        - "<gray>Liga: {league}"
+        - ""
+        - "<red>Shift + clique: terminar a aliança"
+    invite:
+      name: "<green>Convidar clan"
+      lore:
+        - "<gray>Escolhe um clan para propor uma aliança."
+    requests:
+      name: "<yellow>Pedidos recebidos"
+      lore:
+        - "<gray>Pedidos pendentes: <white>{requests}"
+  allyreq:
+    title: "<dark_gray>Pedidos de aliança"
+    entry:
+      name: "{clan} <dark_gray>[{tag}<dark_gray>]"
+      lore:
+        - "<gray>Pontos: <white>{points}"
+        - "<gray>Liga: {league}"
+        - ""
+        - "<green>Clique esquerdo: aceitar."
+        - "<red>Clique direito: recusar."
+  friendly:
+    title: "<dark_gray>Fogo amigo"
+    members:
+      name: "<red>Fogo amigo entre membros"
+      lore:
+        - "<gray>Estado: {state}"
+        - "<gray>Se desativado, os membros do clan"
+        - "<gray>não se podem atacar."
+        - "<yellow>Clica para alternar."
+    allies:
+      name: "<gold>Fogo amigo entre aliados"
+      lore:
+        - "<gray>Estado: {state}"
+        - "<gray>Só há dano entre aliados se ambos"
+        - "<gray>os clans tiverem esta opção ativada."
+        - "<yellow>Clica para alternar."
+  chests:
+    title: "<dark_gray>Baús do clan"
+    info:
+      name: "<gold>Baús do clan"
+      lore:
+        - "<gray>Baús comprados: <white>{owned}<gray>/<white>{max_chests}"
+        - "<gray>Banco do clan: <gold>{bank}"
+    entry:
+      name: "<green>Baú #{number}"
+      lore:
+        - "<gray>Slots usados: <white>{items}<gray>/<white>53"
+        - ""
+        - "<yellow>Clica para abrir."
+    buy:
+      name: "<yellow>Comprar baú #{number}"
+      lore:
+        - "<gray>Preço: <gold>{price}"
+        - "<gray>Pago por: {source}"
+        - ""
+        - "<green>Clica para comprar."
+    locked:
+      name: "<dark_gray>Baú #{number}"
+      lore:
+        - "<gray>Compra o baú anterior primeiro."
+    source-bank: "<white>banco do clan"
+    source-player: "<white>o teu dinheiro"
+
+glass:
+  BLACK_STAINED_GLASS_PANE: "Preto"
+  GRAY_STAINED_GLASS_PANE: "Cinzento escuro"
+  LIGHT_GRAY_STAINED_GLASS_PANE: "Cinzento claro"
+  WHITE_STAINED_GLASS_PANE: "Branco"
+  RED_STAINED_GLASS_PANE: "Vermelho"
+  ORANGE_STAINED_GLASS_PANE: "Laranja"
+  YELLOW_STAINED_GLASS_PANE: "Amarelo"
+  LIME_STAINED_GLASS_PANE: "Verde-lima"
+  GREEN_STAINED_GLASS_PANE: "Verde"
+  CYAN_STAINED_GLASS_PANE: "Ciano"
+  LIGHT_BLUE_STAINED_GLASS_PANE: "Azul claro"
+  BLUE_STAINED_GLASS_PANE: "Azul"
+  PURPLE_STAINED_GLASS_PANE: "Roxo"
+  MAGENTA_STAINED_GLASS_PANE: "Magenta"
+  PINK_STAINED_GLASS_PANE: "Rosa"
+  BROWN_STAINED_GLASS_PANE: "Castanho"
+  GLASS_PANE: "Transparente"

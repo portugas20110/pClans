@@ -1,0 +1,193 @@
+settings:
+  broadcast-clan-creation: true
+  max-members: 25
+  max-homes: 3
+  invite-expire-seconds: 60
+  creation-cost: 0.0
+  tag-change-cost: 0.0
+  home-teleport-delay-seconds: 3
+  create-title: true
+  max-alliances: 5
+  alliance-request-expire-seconds: 120
+  friendly-fire:
+    members-default: false
+    allies-default: false
+  tag:
+    min-length: 2
+    max-length: 5
+    pattern: "[A-Za-z0-9]+"
+  name:
+    min-length: 3
+    max-length: 16
+    pattern: "[A-Za-z0-9_]+"
+  blocked-words:
+    - admin
+    - staff
+
+leader-role: leader
+default-role: member
+
+roles:
+  leader:
+    display: "<gradient:#ffaa00:#ff5555><bold>Líder</bold></gradient>"
+    weight: 100
+    permissions: []
+  subleader:
+    display: "<red>Sub-Líder"
+    weight: 75
+    permissions:
+      - INVITE
+      - KICK
+      - PROMOTE
+      - DEMOTE
+      - BANK_DEPOSIT
+      - BANK_WITHDRAW
+      - HOME_SET
+      - HOME_DELETE
+      - HOME_TELEPORT
+      - WAR
+      - TAG_CHANGE
+      - ALLIANCE
+      - FRIENDLY_FIRE
+      - CHEST
+      - CHEST_BUY
+  captain:
+    display: "<gold>Capitão"
+    weight: 50
+    permissions:
+      - CHEST
+      - INVITE
+      - KICK
+      - BANK_DEPOSIT
+      - HOME_SET
+      - HOME_TELEPORT
+  member:
+    display: "<gray>Membro"
+    weight: 10
+    permissions:
+      - BANK_DEPOSIT
+      - HOME_TELEPORT
+
+points:
+  per-kill: 10
+  death-loss: 5
+  max-kills-per-victim: 2
+  count-kills-over-limit: false
+
+leagues:
+  bronze:
+    display: "<#cd7f32>Bronze"
+    min-points: 0
+    icon: COPPER_INGOT
+  silver:
+    display: "<#c0c0c0>Prata"
+    min-points: 500
+    icon: IRON_INGOT
+  gold:
+    display: "<#ffd700>Ouro"
+    min-points: 1500
+    icon: GOLD_INGOT
+  diamond:
+    display: "<#55ffff>Diamante"
+    min-points: 3000
+    icon: DIAMOND
+  emerald:
+    display: "<#00ff66>Esmeralda"
+    min-points: 6000
+    icon: EMERALD
+  netherite:
+    display: "<#6b4a4a>Netherite"
+    min-points: 10000
+    icon: NETHERITE_INGOT
+
+bank:
+  fallback-give-command: ""
+  presets:
+    - 100
+    - 1000
+    - 10000
+
+war:
+  world: world
+  min-size: 2
+  max-size: 10
+  request-expire-seconds: 60
+  selection-seconds: 90
+  countdown-seconds: 5
+  duration-seconds: 600
+  out-of-area-seconds: 15
+  return-on-death: true
+  drop-items-on-death: true
+  rematch-cooldown-minutes: 15
+  block-commands: true
+  allowed-commands:
+    - clan
+  arena:
+    size: 120
+    spawn-margin: 15
+  random-location:
+    center-x: 0
+    center-z: 0
+    better-rtp: true
+    radius: 2000
+    attempts: 15
+  block-changes: true
+  end-delay-seconds: 15
+  particles:
+    type: END_ROD
+    color: "#ff5555"
+    size: 2.0
+    spacing: 1.5
+    height-below: 4
+    height-above: 10
+    render-distance: 32
+    interval-ticks: 10
+  wall:
+    enabled: true
+    material: RED_STAINED_GLASS
+    distance: 6
+    height: 8
+  sounds:
+    countdown: block.note_block.pling
+    go: entity.ender_dragon.growl
+  bossbar:
+    color: RED
+    overlay: PROGRESS
+  rewards:
+    win-points: 50
+    lose-points: 0
+    draw-points: 10
+    points-per-kill: 5
+    bonus-points-per-player: 5
+    money-per-winner: 250.0
+    bank-money: 1000.0
+    commands: []
+
+chest:
+  enabled: true
+  initial: 1
+  max: 6
+  pay-from: CLAN_BANK
+  prices:
+    - 5000
+    - 15000
+    - 30000
+    - 60000
+    - 100000
+
+sounds:
+  enabled: true
+  volume: 1.0
+  prompt: block.note_block.pling
+  accepted: entity.experience_orb.pickup
+  error: entity.villager.no
+  created: ui.toast.challenge_complete
+
+menus:
+  default-glass: BLACK_STAINED_GLASS_PANE
+  clan-themes: true
+
+placeholders:
+  top-size: 10
+  no-clan-text: ""
+  no-clan-number: "0"

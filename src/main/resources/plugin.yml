@@ -1,0 +1,19 @@
+name: pClans
+main: pclans.PClans
+version: 1.0.0
+api-version: '1.20'
+description: Sistema completo de clans com ligas, banco, guerras e ranking
+author: pClans
+softdepend: [Vault, PlaceholderAPI, BetterRTP]
+commands:
+  clan:
+    description: Comando principal do pClans
+    usage: /clan
+    aliases: [clans, pclans]
+permissions:
+  pclans.use:
+    description: Permite usar o /clan
+    default: true
+  pclans.admin:
+    description: Permite administrar o pClans
+    default: op
