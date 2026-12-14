@@ -43,6 +43,7 @@ import org.bukkit.scheduler.BukkitTask;
 import pclans.PClans;
 import pclans.hook.BetterRtp;
 import pclans.manager.ClanActions;
+import pclans.menu.Menu;
 import pclans.menu.WarSelectMenu;
 import pclans.model.Clan;
 import pclans.model.ClanPerm;
@@ -1062,6 +1063,9 @@ public final class WarManager implements Listener {
             winner.points += winPoints;
             winner.wins++;
             winner.bank += bankMoney;
+            if (bankMoney > 0) {
+                plugin.logs().add("war", winner, "Sistema", bankMoney, winner.bank);
+            }
             loser.points = Math.max(0, loser.points + losePoints);
             loser.losses++;
             for (UUID id : war.selection(winner)) {
@@ -1088,6 +1092,9 @@ public final class WarManager implements Listener {
             rematch.put(pairKey(war.a, war.b), System.currentTimeMillis() + cooldown);
         }
         plugin.clans().markDirty();
+        if (winner != null) {
+            Menu.refreshBank(winner.id);
+        }
         Object[] winPairs = {"points", winPoints, "money", Text.money(money), "bank", Text.money(bankMoney),
                 "lose_points", losePoints, "draw_points", drawPoints,
                 "a", war.a.tagMini(), "b", war.b.tagMini(),

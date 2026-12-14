@@ -90,6 +90,7 @@ public final class BankMenu extends Menu {
         });
         set(deposit[4], icon(Material.WRITABLE_BOOK, "menu.bank.deposit-custom"), event -> askAmount(true));
         set(withdraw[4], icon(Material.WRITABLE_BOOK, "menu.bank.withdraw-custom"), event -> askAmount(false));
+        set(44, icon(Material.BOOK, "menu.bank.log"), event -> go(new BankLogMenu(plugin, viewer)));
         set(40, backIcon(), event -> go(new MainMenu(plugin, viewer)));
     }
 }

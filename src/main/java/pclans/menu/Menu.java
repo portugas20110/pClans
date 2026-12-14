@@ -84,6 +84,12 @@ public abstract class Menu implements InventoryHolder {
         }
     }
 
+                                                                                    
+    public static void refreshBank(UUID clanId) {
+        refreshOpen(BankMenu.class, clanId);
+        refreshOpen(BankLogMenu.class, clanId);
+    }
+
     protected void later(Runnable runnable) {
         plugin.getServer().getScheduler().runTask(plugin, runnable);
     }

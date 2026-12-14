@@ -10,6 +10,7 @@ import pclans.PClans;
 import pclans.manager.ClanActions;
 import pclans.menu.AdminClansMenu;
 import pclans.menu.AlliancesMenu;
+import pclans.menu.BankLogMenu;
 import pclans.menu.BankMenu;
 import pclans.menu.ChestsMenu;
 import pclans.menu.FriendlyFireMenu;
@@ -241,6 +242,10 @@ public final class ClanCommand implements CommandExecutor, TabCompleter {
             msg().send(player, "bank.balance", "balance", Text.money(clan.bank));
             return;
         }
+        if (action.equals("transacoes") || action.equals("transações") || action.equals("logs") || action.equals("log")) {
+            new BankLogMenu(plugin, player).open();
+            return;
+        }
         if (args.length < 3) {
             msg().send(player, "usage.bank");
             return;
@@ -441,7 +446,7 @@ public final class ClanCommand implements CommandExecutor, TabCompleter {
                         own.members.keySet().forEach(id -> options.add(plugin.actions().nameOf(id)));
                     }
                 }
-                case "banco" -> options.addAll(List.of("saldo", "depositar", "sacar"));
+                case "banco" -> options.addAll(List.of("saldo", "depositar", "sacar", "transacoes"));
                 case "home", "delhome" -> {
                     if (own != null) {
                         options.addAll(own.homes.keySet());

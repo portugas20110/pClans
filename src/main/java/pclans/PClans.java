@@ -7,6 +7,7 @@ import pclans.hook.PClansExpansion;
 import pclans.listener.AdminListener;
 import pclans.listener.GameListener;
 import pclans.manager.AllianceService;
+import pclans.manager.BankLogService;
 import pclans.manager.BankService;
 import pclans.manager.ClanActions;
 import pclans.manager.ClanManager;
@@ -28,6 +29,7 @@ public final class PClans extends JavaPlugin {
     private ClanManager clans;
     private KillLimiter limiter;
     private BankService bank;
+    private BankLogService logs;
     private PromptManager prompts;
     private ClanChat chat;
     private ClanActions actions;
@@ -49,6 +51,8 @@ public final class PClans extends JavaPlugin {
         limiter = new KillLimiter(this);
         limiter.load();
         bank = new BankService(this);
+        logs = new BankLogService(this);
+        logs.load();
         prompts = new PromptManager(this);
         chat = new ClanChat(this);
         actions = new ClanActions(this);
@@ -88,6 +92,9 @@ public final class PClans extends JavaPlugin {
         if (clans != null) {
             clans.saveNow();
         }
+        if (logs != null) {
+            logs.saveNow();
+        }
         if (limiter != null) {
             limiter.save();
         }
@@ -126,6 +133,10 @@ public final class PClans extends JavaPlugin {
 
     public BankService bank() {
         return bank;
+    }
+
+    public BankLogService logs() {
+        return logs;
     }
 
     public ClanChat chat() {

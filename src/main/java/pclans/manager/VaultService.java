@@ -16,6 +16,7 @@ import org.bukkit.Material;
 import org.bukkit.inventory.meta.ItemMeta;
 import net.kyori.adventure.text.format.TextDecoration;
 import pclans.menu.MainMenu;
+import pclans.menu.Menu;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import pclans.PClans;
@@ -208,9 +209,11 @@ public final class VaultService implements Listener {
                 return false;
             }
             clan.bank -= price;
+            plugin.logs().add("chest", clan, player.getName(), price, clan.bank);
         }
         clan.chests = number;
         plugin.clans().markDirty();
+        Menu.refreshBank(clan.id);
         plugin.actions().broadcast(clan, "chest.bought", "number", number, "price", Text.money(price), "player", player.getName());
         return true;
     }

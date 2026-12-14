@@ -10,7 +10,7 @@ help:
   - "<yellow>/clan expulsar|promover|rebaixar|transferir <jogador>"
   - "<yellow>/clan tag <tag> <gray>- muda a tag"
   - "<yellow>/clan estilo <gray>- muda cores e estilo"
-  - "<yellow>/clan banco [saldo|depositar|sacar] [valor]"
+  - "<yellow>/clan banco [saldo|depositar|sacar|transacoes] [valor]"
   - "<yellow>/clan home [nome] <gray>- teleporta para uma home"
   - "<yellow>/clan sethome|delhome <nome>"
   - "<yellow>/clan bau [número|comprar] <gray>- baú do clan"
@@ -458,6 +458,26 @@ menu:
       name: "<red>Levantar outro valor"
       lore:
         - "<gray>Escreve o valor no chat."
+    log:
+      name: "<aqua>Transações do banco"
+      lore:
+        - "<gray>Vê quem depositou ou levantou"
+        - "<gray>dinheiro e o valor de cada movimento."
+        - "<yellow>Clica para abrir."
+  banklog:
+    title: "<dark_gray>Transações de {clan}"
+    type-deposit: "<green>Depósito"
+    type-withdraw: "<red>Levantamento"
+    type-chest: "<gold>Compra de baú"
+    type-war: "<aqua>Recompensa de guerra"
+    entry:
+      name: "{type} <dark_gray>({date})"
+      lore:
+        - "<gray>Jogador: <white>{player}"
+        - "<gray>Clan: <white>{clan} <dark_gray>[{tag}<dark_gray>]"
+        - "<gray>Valor: <white>{amount}"
+        - "<gray>Saldo após: <white>{balance}"
+        - "<gray>Data: <dark_gray>{date}"
   homes:
     title: "<dark_gray>Homes do clan"
     entry:

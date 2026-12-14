@@ -544,6 +544,8 @@ public final class ClanActions {
         }
         clan.bank += amount;
         plugin.clans().markDirty();
+        plugin.logs().add("deposit", clan, player.getName(), amount, clan.bank);
+        Menu.refreshBank(clan.id);
         msg().send(player, "bank.deposited", "amount", Text.money(amount), "balance", Text.money(clan.bank));
         return true;
     }
@@ -571,6 +573,8 @@ public final class ClanActions {
         }
         clan.bank -= amount;
         plugin.clans().markDirty();
+        plugin.logs().add("withdraw", clan, player.getName(), amount, clan.bank);
+        Menu.refreshBank(clan.id);
         msg().send(player, "bank.withdrawn", "amount", Text.money(amount), "balance", Text.money(clan.bank));
         return true;
     }
