@@ -220,6 +220,11 @@ public final class WarManager implements Listener {
 
     public void shutdown() {
         task.cancel();
+        cancelAll();
+    }
+
+                                                                                     
+    public void cancelAll() {
         for (War war : new LinkedHashSet<>(byClan.values())) {
             if (war.ended) {
                 completeEnd(war);
@@ -227,6 +232,10 @@ public final class WarManager implements Listener {
                 cancel(war, "war.cancelled-shutdown");
             }
         }
+        requests.clear();
+        rematch.clear();
+        pending.clear();
+        savePending();
     }
 
     private World world() {

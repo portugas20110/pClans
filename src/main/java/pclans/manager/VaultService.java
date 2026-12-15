@@ -229,6 +229,12 @@ public final class VaultService implements Listener {
         markDirty();
     }
 
+    public void purgeAll() {
+        cache.clear();
+        data = new YamlConfiguration();
+        saveNow();
+    }
+
     private String snapshot() {
         for (Map.Entry<String, Inventory> entry : cache.entrySet()) {
             data.set(entry.getKey(), null);

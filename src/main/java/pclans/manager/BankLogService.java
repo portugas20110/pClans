@@ -118,6 +118,11 @@ public final class BankLogService {
         }
     }
 
+    public void clearAll() {
+        entries.clear();
+        saveNow();
+    }
+
     public void saveNow() {
         write(serialize());
     }

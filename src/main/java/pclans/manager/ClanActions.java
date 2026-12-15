@@ -708,4 +708,17 @@ public final class ClanActions {
     public OfflinePlayer offline(UUID id) {
         return Bukkit.getOfflinePlayer(id);
     }
+
+                                                                                                
+    public int wipeAll() {
+        plugin.wars().cancelAll();
+        int count = plugin.clans().deleteAll();
+        invites.clear();
+        plugin.alliances().clearAll();
+        plugin.vaults().purgeAll();
+        plugin.logs().clearAll();
+        plugin.limiter().clearAll();
+        plugin.chat().clearAll();
+        return count;
+    }
 }

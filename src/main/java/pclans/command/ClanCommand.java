@@ -36,7 +36,7 @@ import java.util.UUID;
 public final class ClanCommand implements CommandExecutor, TabCompleter {
 
     private static final List<String> SUBS = List.of("recusar", "chat", "criar", "convidar", "aceitar", "sair", "expulsar", "promover",
-            "rebaixar", "tag", "estilo", "deletar", "transferir", "banco", "home", "sethome", "delhome", "membros",
+            "rebaixar", "tag", "estilo", "deletar", "deletartodos", "transferir", "banco", "home", "sethome", "delhome", "membros",
             "ranking", "ligas", "permissoes", "alianca", "fogoamigo", "bau", "guerra", "info", "ajuda", "admin", "reload");
 
     private final PClans plugin;
@@ -59,6 +59,18 @@ public final class ClanCommand implements CommandExecutor, TabCompleter {
             }
             plugin.reloadAll();
             msg().send(sender, "admin.reloaded");
+            return true;
+        }
+        if (sub.equals("deletartodos") || sub.equals("apagartodos") || sub.equals("deleteall") || sub.equals("wipe")) {
+            if (!sender.hasPermission("pclans.admin")) {
+                msg().send(sender, "err.no-perm");
+                return true;
+            }
+            if (args.length < 2 || !args[1].equalsIgnoreCase("confirmar")) {
+                msg().send(sender, "admin.wipe-confirm");
+                return true;
+            }
+            msg().send(sender, "admin.wiped", "count", plugin.actions().wipeAll());
             return true;
         }
         if (!(sender instanceof Player player)) {
@@ -410,7 +422,8 @@ public final class ClanCommand implements CommandExecutor, TabCompleter {
 
     private void help(Player player) {
         for (String line : msg().list("help")) {
-            if (line.contains("/clan admin") && !player.hasPermission("pclans.admin")) {
+            if ((line.contains("/clan admin") || line.contains("/clan deletartodos"))
+                    && !player.hasPermission("pclans.admin")) {
                 continue;
             }
             player.sendMessage(Text.mini(msg().apply(line)));
@@ -422,7 +435,8 @@ public final class ClanCommand implements CommandExecutor, TabCompleter {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             for (String sub : SUBS) {
-                if ((sub.equals("reload") || sub.equals("admin")) && !sender.hasPermission("pclans.admin")) {
+                if ((sub.equals("reload") || sub.equals("admin") || sub.equals("deletartodos"))
+                        && !sender.hasPermission("pclans.admin")) {
                     continue;
                 }
                 if (sub.startsWith(args[0].toLowerCase(Locale.ROOT))) {
@@ -467,7 +481,7 @@ public final class ClanCommand implements CommandExecutor, TabCompleter {
                         }
                     }
                 }
-                case "deletar" -> options.add("confirmar");
+                case "deletar", "deletartodos", "apagartodos", "deleteall", "wipe" -> options.add("confirmar");
                 default -> {
                 }
             }

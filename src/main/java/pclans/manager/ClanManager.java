@@ -332,6 +332,16 @@ public final class ClanManager {
         markDirty();
     }
 
+                                                                  
+    public int deleteAll() {
+        int count = clans.size();
+        clans.clear();
+        byPlayer.clear();
+        adminView.clear();
+        saveNow();
+        return count;
+    }
+
     public void addMember(Clan clan, UUID player, String role) {
         clan.members.put(player, role);
         byPlayer.put(player, clan);

@@ -80,4 +80,8 @@ public final class ClanChat implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         toggled.remove(event.getPlayer().getUniqueId());
     }
+
+    public void clearAll() {
+        toggled.clear();
+    }
 }

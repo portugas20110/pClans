@@ -188,4 +188,8 @@ public final class AllianceService {
         plugin.actions().broadcast(other, "ally.broken", plugin.actions().pairs(own));
         return true;
     }
+
+    public void clearAll() {
+        requests.clear();
+    }
 }

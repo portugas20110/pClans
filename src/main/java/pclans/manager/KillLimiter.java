@@ -77,4 +77,9 @@ public final class KillLimiter {
         rollover();
         counts.merge(killer + "|" + victim, 1, Integer::sum);
     }
+
+    public void clearAll() {
+        counts.clear();
+        save();
+    }
 }
