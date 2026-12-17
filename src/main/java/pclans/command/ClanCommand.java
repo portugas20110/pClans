@@ -36,7 +36,7 @@ import java.util.UUID;
 public final class ClanCommand implements CommandExecutor, TabCompleter {
 
     private static final List<String> SUBS = List.of("recusar", "chat", "criar", "convidar", "aceitar", "sair", "expulsar", "promover",
-            "rebaixar", "tag", "estilo", "deletar", "deletartodos", "transferir", "banco", "home", "sethome", "delhome", "membros",
+            "rebaixar", "tag", "estilo", "deletar", "deletartodos", "resetclans", "resetar", "transferir", "banco", "home", "sethome", "delhome", "membros",
             "ranking", "ligas", "permissoes", "alianca", "fogoamigo", "bau", "guerra", "info", "ajuda", "admin", "reload");
 
     private final PClans plugin;
@@ -61,7 +61,8 @@ public final class ClanCommand implements CommandExecutor, TabCompleter {
             msg().send(sender, "admin.reloaded");
             return true;
         }
-        if (sub.equals("deletartodos") || sub.equals("apagartodos") || sub.equals("deleteall") || sub.equals("wipe")) {
+        if (sub.equals("deletartodos") || sub.equals("apagartodos") || sub.equals("deleteall") || sub.equals("wipe")
+                || sub.equals("resetar") || sub.equals("resetclans") || sub.equals("resetall")) {
             if (!sender.hasPermission("pclans.admin")) {
                 msg().send(sender, "err.no-perm");
                 return true;
@@ -435,7 +436,8 @@ public final class ClanCommand implements CommandExecutor, TabCompleter {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             for (String sub : SUBS) {
-                if ((sub.equals("reload") || sub.equals("admin") || sub.equals("deletartodos"))
+                if ((sub.equals("reload") || sub.equals("admin") || sub.equals("deletartodos")
+                        || sub.equals("resetclans") || sub.equals("resetar"))
                         && !sender.hasPermission("pclans.admin")) {
                     continue;
                 }
@@ -481,7 +483,7 @@ public final class ClanCommand implements CommandExecutor, TabCompleter {
                         }
                     }
                 }
-                case "deletar", "deletartodos", "apagartodos", "deleteall", "wipe" -> options.add("confirmar");
+                case "deletar", "deletartodos", "apagartodos", "deleteall", "wipe", "resetar", "resetclans" -> options.add("confirmar");
                 default -> {
                 }
             }

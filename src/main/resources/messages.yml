@@ -20,7 +20,7 @@ help:
   - "<yellow>/clan chat [mensagem] <gray>- chat privado do clan (sem mensagem liga/desliga)"
   - "<yellow>/clan membros|ranking|ligas|permissoes|info"
   - "<yellow>/clan deletar confirmar <gray>- apaga o clan"
-  - "<yellow>/clan deletartodos confirmar <gray>- apaga TODOS os clans (pclans.admin)"
+  - "<yellow>/clan deletartodos|resetclans confirmar <gray>- apaga TODOS os clans (pclans.admin)"
   - "<yellow>/clan admin <gray>- painel de administração (pclans.admin)"
 
 chat:
@@ -82,7 +82,7 @@ prompt:
 admin:
   reloaded: "{prefix}<green>Configuração e mensagens recarregadas."
   no-perm: "{prefix}<red>Não tens permissão para usar o painel de administração."
-  wipe-confirm: "{prefix}<red>Isso vai apagar TODOS os clans e os seus dados. Escreve <white>/clan deletartodos confirmar <red>para confirmar."
+  wipe-confirm: "{prefix}<red>Isso vai apagar TODOS os clans e os seus dados. Escreve <white>/clan deletartodos confirmar <red>(ou <white>/clan resetclans confirmar<red>) para confirmar."
   wiped: "{prefix}<green>Foram apagados <white>{count} <green>clans e todos os dados associados."
 
 clan:
