@@ -15,11 +15,11 @@ settings:
   tag:
     min-length: 2
     max-length: 5
-    pattern: "[A-Za-z0-9]+"
+    pattern: "[\\p{L}\\p{N}\\p{M}\\p{S}\\p{P}_\\uE000-\\uF8FF\\uFE0F&&[^<>&§%{}\\s/\\\\|;:\"]]+"
   name:
     min-length: 3
     max-length: 16
-    pattern: "[A-Za-z0-9_]+"
+    pattern: "[\\p{L}\\p{N}\\p{M}\\p{S}\\p{P}_\\uE000-\\uF8FF\\uFE0F&&[^<>&§%{}\\s/\\\\|;:\"]]+"
   blocked-words:
     - admin
     - staff

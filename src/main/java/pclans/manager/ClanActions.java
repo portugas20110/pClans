@@ -146,6 +146,14 @@ public final class ClanActions {
                 : plugin.roles().roleOf(clan, player.getUniqueId());
     }
 
+                                                                                 
+    private static final String SYMBOL_CHARS = "[\\p{L}\\p{N}\\p{M}\\p{S}\\p{P}_\\uE000-\\uF8FF\\uFE0F&&[^<>&§%{}\\s/\\\\|;:\"]]+";
+
+    private boolean allowedChars(String text, String key) {
+        String configured = cfg().getString(key, SYMBOL_CHARS);
+        return text.matches(SYMBOL_CHARS) || text.matches(configured);
+    }
+
     public boolean validTag(CommandSender sender, String tag) {
         int min = cfg().getInt("settings.tag.min-length", 2);
         int max = cfg().getInt("settings.tag.max-length", 5);
@@ -153,7 +161,7 @@ public final class ClanActions {
             msg().send(sender, "err.tag-length", "min", min, "max", max);
             return false;
         }
-        if (!tag.matches(cfg().getString("settings.tag.pattern", "[A-Za-z0-9]+"))) {
+        if (!allowedChars(tag, "settings.tag.pattern")) {
             msg().send(sender, "err.tag-chars");
             return false;
         }
@@ -167,7 +175,7 @@ public final class ClanActions {
             msg().send(sender, "err.name-length", "min", min, "max", max);
             return false;
         }
-        if (!name.matches(cfg().getString("settings.name.pattern", "[A-Za-z0-9_]+"))) {
+        if (!allowedChars(name, "settings.name.pattern")) {
             msg().send(sender, "err.name-chars");
             return false;
         }
@@ -584,7 +592,7 @@ public final class ClanActions {
         if (clan == null || !allowed(player, clan, ClanPerm.HOME_SET)) {
             return false;
         }
-        if (!name.matches("[A-Za-z0-9_]{1,16}")) {
+        if (!name.matches(SYMBOL_CHARS.replace("+", "{1,16}"))) {
             msg().send(player, "home.invalid-name");
             return false;
         }
