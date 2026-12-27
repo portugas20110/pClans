@@ -186,6 +186,23 @@ sounds:
 menus:
   default-glass: BLACK_STAINED_GLASS_PANE
   clan-themes: true
+  slots:
+    info: 4
+    admin-back: 0
+    admin-tag: 1
+    admin-help: 2
+    members: 19
+    bank: 20
+    chest: 21
+    homes: 23
+    war: 24
+    leagues: 25
+    ranking: 29
+    alliances: 30
+    friendly: 31
+    style: 32
+    permissions: 33
+    action: 49
 
 placeholders:
   top-size: 10
