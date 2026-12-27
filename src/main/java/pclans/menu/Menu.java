@@ -69,6 +69,11 @@ public abstract class Menu implements InventoryHolder {
         inventory.clear();
         handlers.clear();
         build();
+                                                                             
+                                                                                               
+        if (viewer.isOnline()) {
+            viewer.updateInventory();
+        }
     }
 
                                                                                           
@@ -86,6 +91,7 @@ public abstract class Menu implements InventoryHolder {
 
                                                                                     
     public static void refreshBank(UUID clanId) {
+        refreshOpen(MainMenu.class, clanId);
         refreshOpen(BankMenu.class, clanId);
         refreshOpen(BankLogMenu.class, clanId);
     }
