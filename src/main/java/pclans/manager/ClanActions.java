@@ -9,6 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import pclans.PClans;
+import pclans.event.ClanLeaveEvent;
 import pclans.menu.FriendlyFireMenu;
 import pclans.menu.Menu;
 import pclans.menu.StyleMenu;
@@ -385,6 +386,7 @@ public final class ClanActions {
             return false;
         }
         plugin.clans().removeMember(clan, player.getUniqueId());
+        Bukkit.getPluginManager().callEvent(new ClanLeaveEvent(player.getUniqueId(), clan, false));
         msg().send(player, "clan.left", pairs(clan));
         broadcast(clan, "clan.member-left", "player", player.getName());
         return true;
@@ -409,6 +411,7 @@ public final class ClanActions {
         }
         String name = nameOf(target);
         plugin.clans().removeMember(clan, target);
+        Bukkit.getPluginManager().callEvent(new ClanLeaveEvent(target, clan, true));
         broadcast(clan, "clan.member-kicked", "player", name, "actor", actor.getName());
         Player online = Bukkit.getPlayer(target);
         if (online != null) {
